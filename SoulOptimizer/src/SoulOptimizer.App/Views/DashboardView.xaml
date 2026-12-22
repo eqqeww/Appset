@@ -1,0 +1,92 @@
+<UserControl x:Class="SoulOptimizer.App.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,12,24">
+            <Border CornerRadius="{DynamicResource CardCornerRadius}"
+                    BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1"
+                    Background="{DynamicResource HeroBannerGradientBrush}" Padding="24" Margin="0,0,0,16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="SOUL OPTIMIZER — SYSTEM OVERVIEW" FontSize="11" FontWeight="Bold"
+                                   Foreground="{DynamicResource AccentBrush}" />
+                        <TextBlock Text="Safe Windows &amp; FiveM Optimization Dashboard" FontSize="22" FontWeight="Bold"
+                                   Foreground="{StaticResource TextWhiteBrush}" Margin="0,4,0,4" />
+                        <TextBlock Text="{Binding StatusBanner}" FontSize="12.5"
+                                   Foreground="{StaticResource TextGrayBrush}" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Content="REFRESH TELEMETRY" Command="{Binding RefreshCommand}"
+                                Style="{StaticResource PrimaryAccentButtonStyle}" Padding="14,8" />
+                        <Button Content="RESTART AS ADMIN" Command="{Binding RestartAsAdminCommand}"
+                                Visibility="{Binding IsAdministrator, Converter={StaticResource InverseBoolConverter}, ConverterParameter=Vis}"
+                                Background="#3A2A10" Foreground="#FBBF24" BorderBrush="#F59E0B" BorderThickness="1"
+                                Padding="12,8" Margin="8,0,0,0" FontWeight="SemiBold" Cursor="Hand" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <UniformGrid Columns="3" Margin="0,0,0,16">
+                <Border Style="{StaticResource WindBreakerCardStyle}" Margin="0,0,10,10">
+                    <StackPanel>
+                        <TextBlock Text="OPERATING SYSTEM" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextGrayBrush}" />
+                        <TextBlock Text="{Binding OsVersionText}" FontSize="14" FontWeight="Bold"
+                                   Foreground="{StaticResource TextWhiteBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding PrivilegeBadge}" FontSize="11.5" FontWeight="Bold"
+                                   Foreground="{DynamicResource AccentBrush}" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource WindBreakerCardStyle}" Margin="5,0,5,10">
+                    <StackPanel>
+                        <TextBlock Text="PROCESSOR (CPU)" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextGrayBrush}" />
+                        <TextBlock Text="{Binding CpuName}" FontSize="13.5" FontWeight="Bold"
+                                   Foreground="{StaticResource TextWhiteBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource WindBreakerCardStyle}" Margin="10,0,0,10">
+                    <StackPanel>
+                        <TextBlock Text="MEMORY (RAM)" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextGrayBrush}" />
+                        <TextBlock Text="{Binding RamSummary}" FontSize="13.5" FontWeight="Bold"
+                                   Foreground="{StaticResource TextWhiteBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource WindBreakerCardStyle}" Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="SYSTEM DRIVE" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextGrayBrush}" />
+                        <TextBlock Text="{Binding DriveSummary}" FontSize="14" FontWeight="Bold"
+                                   Foreground="{StaticResource TextWhiteBrush}" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource WindBreakerCardStyle}" Margin="5,0,5,0">
+                    <StackPanel>
+                        <TextBlock Text="ACTIVE POWER PLAN &amp; UPTIME" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextGrayBrush}" />
+                        <TextBlock Text="{Binding PowerPlanSummary}" FontSize="14" FontWeight="Bold"
+                                   Foreground="{DynamicResource AccentBrush}" Margin="0,6,0,0" />
+                        <TextBlock Text="{Binding UptimeSummary, StringFormat=Uptime: {0}}" FontSize="12"
+                                   Foreground="{StaticResource TextGrayBrush}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource WindBreakerCardStyle}" Margin="10,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="ACTIVE OPTIMIZATIONS (ROLLBACK READY)" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextGrayBrush}" />
+                        <TextBlock Text="{Binding ActiveTxCount}" FontSize="26" FontWeight="Bold"
+                                   Foreground="{StaticResource StatusSuccessBrush}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <Border Style="{StaticResource WindBreakerCardStyle}">
+                <StackPanel>
+                    <TextBlock Text="SAFETY ARCHITECTURE HIGHLIGHTS" FontSize="13" FontWeight="Bold"
+                               Foreground="{DynamicResource AccentBrush}" Margin="0,0,0,8" />
+                    <TextBlock Foreground="{StaticResource TextGrayBrush}" FontSize="12.5" TextWrapping="Wrap" LineHeight="20"
+                               Text="• ทุกการปรับแต่ง Registry, Startup, Power Plan, TCP และ QoS จะถูกบันทึก Transaction และสำรองค่าเดิม (.reg / .json) ไว้ใน %LocalAppData%\SoulOptimizer\Backups เสมอ&#x0a;• รองรับการย้อนกลับแบบแยกรายการและแบบ LIFO Rollback All จากเมนู Backup &amp; Rollback&#x0a;• ใช้ได้ทั้งโหมด Standard User (HKCU / Benchmark / Logs / Themes) และ Administrator (HKLM / Power Plan / QoS / TCP)" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

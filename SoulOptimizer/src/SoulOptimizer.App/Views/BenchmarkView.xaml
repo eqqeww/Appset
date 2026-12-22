@@ -1,0 +1,59 @@
+<UserControl x:Class="SoulOptimizer.App.Views.BenchmarkView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,12,24">
+            <Border CornerRadius="{DynamicResource CardCornerRadius}"
+                    BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1"
+                    Background="{DynamicResource HeroBannerGradientBrush}" Padding="20" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="PHASE 3 — LATENCY &amp; STORAGE BENCHMARK" FontSize="11" FontWeight="Bold"
+                               Foreground="{DynamicResource AccentBrush}" />
+                    <TextBlock Text="Before / After Performance Verification" FontSize="20" FontWeight="Bold"
+                               Foreground="{StaticResource TextWhiteBrush}" Margin="0,4,0,4" />
+                    <TextBlock Text="{Binding StatusBanner}" FontSize="12.5" Foreground="{StaticResource TextGrayBrush}" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource WindBreakerCardStyle}" Margin="0,0,0,16">
+                <WrapPanel VerticalAlignment="Center">
+                    <StackPanel Margin="0,0,12,0">
+                        <TextBlock Text="Target Host / IP" FontSize="11" Foreground="{StaticResource TextGrayBrush}" />
+                        <TextBox Text="{Binding TargetHost, UpdateSourceTrigger=PropertyChanged}" Width="180" Padding="6,4" Background="#16181A" Foreground="White" BorderBrush="{DynamicResource BorderSubtleBrush}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,12,0">
+                        <TextBlock Text="Ping Count (3–25)" FontSize="11" Foreground="{StaticResource TextGrayBrush}" />
+                        <TextBox Text="{Binding PingCount, UpdateSourceTrigger=PropertyChanged}" Width="100" Padding="6,4" Background="#16181A" Foreground="White" BorderBrush="{DynamicResource BorderSubtleBrush}" />
+                    </StackPanel>
+                    <Button Content="RUN QUICK BENCHMARK" Command="{Binding RunBenchmarkCommand}"
+                            IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}"
+                            Style="{StaticResource PrimaryAccentButtonStyle}" VerticalAlignment="Bottom" Padding="16,7" Margin="0,0,8,0" />
+                    <Button Content="EXPORT CSV" Command="{Binding ExportCsvCommand}"
+                            Background="#24272B" Foreground="White" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1"
+                            VerticalAlignment="Bottom" Padding="12,7" Cursor="Hand" />
+                </WrapPanel>
+            </Border>
+
+            <Border Style="{StaticResource WindBreakerCardStyle}">
+                <StackPanel>
+                    <TextBlock Text="BENCHMARK RUN HISTORY" FontSize="13" FontWeight="Bold"
+                               Foreground="{DynamicResource AccentBrush}" Margin="0,0,0,10" />
+                    <DataGrid ItemsSource="{Binding History}" AutoGenerateColumns="False" IsReadOnly="True"
+                              MinHeight="220" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                              Background="{StaticResource SurfaceDarkGrayBrush}" Foreground="{StaticResource TextWhiteBrush}"
+                              RowBackground="#1D1D21" AlternatingRowBackground="#18181C" BorderThickness="0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Host" Binding="{Binding TargetHost}" Width="110" />
+                            <DataGridTextColumn Header="Avg (ms)" Binding="{Binding AvgPingMs}" Width="80" />
+                            <DataGridTextColumn Header="Jitter (ms)" Binding="{Binding JitterMs}" Width="85" />
+                            <DataGridTextColumn Header="Loss (%)" Binding="{Binding PacketLossPercent}" Width="75" />
+                            <DataGridTextColumn Header="Write (MB/s)" Binding="{Binding SequentialWriteMBps}" Width="95" />
+                            <DataGridTextColumn Header="Read (MB/s)" Binding="{Binding SequentialReadMBps}" Width="95" />
+                            <DataGridTextColumn Header="Summary" Binding="{Binding Notes}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
