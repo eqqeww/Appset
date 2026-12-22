@@ -45,4 +45,8 @@
   <ItemGroup>
     <Resource Include="Assets\SoulOptimizer.ico" />
   </ItemGroup>
+  
+  <ItemGroup>
+  <Using Include="System.IO" />
+  </ItemGroup>
 </Project>
