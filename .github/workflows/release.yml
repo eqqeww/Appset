@@ -74,9 +74,8 @@ jobs:
             Write-Warning "ไม่พบ SoulOptimizer.Tests.csproj (ข้ามขั้นตอน dotnet test)"
           }
 
-          dotnet restore "$appProj" -r win-x64
           dotnet publish "$appProj" `
-            -c Release -r win-x64 --self-contained true --no-restore `
+            -c Release -r win-x64 --self-contained true `
             -p:Platform=x64 -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
             -p:EnableCompressionInSingleFile=true -p:PublishReadyToRun=true -p:PublishTrimmed=false `
             -p:DebugType=none -p:DebugSymbols=false `
