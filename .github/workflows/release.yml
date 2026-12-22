@@ -51,38 +51,38 @@ jobs:
           ) | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
 
       - name: Restore, Test & Publish Single-File x64
-     env:
-       FULL_VERSION: ${{ steps.meta.outputs.full_version }}
-       NUMERIC_VERSION: ${{ steps.meta.outputs.numeric_version }}
-     run: |
-       $PSNativeCommandUseErrorActionPreference = $true
-       $appProj = Get-ChildItem -Recurse -Filter "SoulOptimizer.App.csproj" | Select-Object -First 1 -ExpandProperty FullName
-       $testProj = Get-ChildItem -Recurse -Filter "SoulOptimizer.Tests.csproj" | Select-Object -First 1 -ExpandProperty FullName
+        env:
+          FULL_VERSION: ${{ steps.meta.outputs.full_version }}
+          NUMERIC_VERSION: ${{ steps.meta.outputs.numeric_version }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $appProj = Get-ChildItem -Recurse -Filter "SoulOptimizer.App.csproj" | Select-Object -First 1 -ExpandProperty FullName
+          $testProj = Get-ChildItem -Recurse -Filter "SoulOptimizer.Tests.csproj" | Select-Object -First 1 -ExpandProperty FullName
 
-       if (-not $appProj) {
-         Write-Host "ไม่พบ SoulOptimizer.App.csproj — รายชื่อไฟล์ที่มีใน Repo:"
-         Get-ChildItem -Recurse -Depth 3 | Select-Object -ExpandProperty FullName
-         exit 1
-       }
+          if (-not $appProj) {
+            Write-Host "ไม่พบ SoulOptimizer.App.csproj — รายชื่อไฟล์ที่มีใน Repo:"
+            Get-ChildItem -Recurse -Depth 3 | Select-Object -ExpandProperty FullName
+            exit 1
+          }
 
-       Write-Host "Found App: $appProj"
-       if ($testProj) {
-         Write-Host "Found Tests: $testProj"
-         dotnet restore "$testProj"
-         dotnet test "$testProj" -c Release -p:Platform=x64 --no-restore --verbosity normal
-       } else {
-         Write-Warning "ไม่พบ SoulOptimizer.Tests.csproj (ข้ามขั้นตอน dotnet test)"
-       }
+          Write-Host "Found App: $appProj"
+          if ($testProj) {
+            Write-Host "Found Tests: $testProj"
+            dotnet restore "$testProj"
+            dotnet test "$testProj" -c Release -p:Platform=x64 --no-restore --verbosity normal
+          } else {
+            Write-Warning "ไม่พบ SoulOptimizer.Tests.csproj (ข้ามขั้นตอน dotnet test)"
+          }
 
-       dotnet restore "$appProj" -r win-x64
-       dotnet publish "$appProj" `
-         -c Release -r win-x64 --self-contained true --no-restore `
-         -p:Platform=x64 -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
-         -p:EnableCompressionInSingleFile=true -p:PublishReadyToRun=true -p:PublishTrimmed=false `
-         -p:DebugType=none -p:DebugSymbols=false `
-         "-p:Version=$env:FULL_VERSION" "-p:AssemblyVersion=$env:NUMERIC_VERSION.0" `
-         "-p:FileVersion=$env:NUMERIC_VERSION.0" "-p:InformationalVersion=$env:FULL_VERSION" `
-         -o artifacts/publish
+          dotnet restore "$appProj" -r win-x64
+          dotnet publish "$appProj" `
+            -c Release -r win-x64 --self-contained true --no-restore `
+            -p:Platform=x64 -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:EnableCompressionInSingleFile=true -p:PublishReadyToRun=true -p:PublishTrimmed=false `
+            -p:DebugType=none -p:DebugSymbols=false `
+            "-p:Version=$env:FULL_VERSION" "-p:AssemblyVersion=$env:NUMERIC_VERSION.0" `
+            "-p:FileVersion=$env:NUMERIC_VERSION.0" "-p:InformationalVersion=$env:FULL_VERSION" `
+            -o artifacts/publish
 
       - name: Package ZIP & SHA256SUMS.txt
         env:
